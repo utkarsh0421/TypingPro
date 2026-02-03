@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingPro - Practice Typing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Add FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Typing<span class="highlight">Pro</span></h1>
+            <p>Master your typing speed and accuracy</p>
+        </header>
+
+        <div class="top-bar">
+            <div class="settings-bar">
+                <div class="setting-group">
+                    <label for="mode"><i class="fas fa-clock"></i> Mode</label>
+                    <select id="mode">
+                        <option value="timed">Timed (60s)</option>
+                        <option value="practice">Practice (Words)</option>
+                    </select>
+                </div>
+                <div class="setting-group" id="word-count-group" style="display: none;">
+                    <label for="word-count"><i class="fas fa-font"></i> Words</label>
+                    <select id="word-count">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="difficulty"><i class="fas fa-layer-group"></i> Difficulty</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="theme-btn" class="theme-btn" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-label" id="timer-label">Time</span>
+                <span class="stat-value" id="timer">60s</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value" id="wpm">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="accuracy">100%</span>
+            </div>
+        </div>
+
+        <div class="typing-area-wrapper">
+            <div class="typing-area" id="typing-text">
+                <!-- Text will be injected here -->
+            </div>
+            <input type="text" id="input-field" class="input-field" autocomplete="off">
+            <div class="overlay" id="overlay">
+                <p>Click here to focus</p>
+            </div>
+            <div class="overlay hidden" id="pause-overlay">
+                <div class="pause-content">
+                    <i class="fas fa-pause-circle"></i>
+                    <p>Paused</p>
+                    <button id="resume-btn" class="btn btn-small">Resume</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="restart-btn" class="btn secondary" title="Restart">
+                <i class="fas fa-rotate-right"></i>
+            </button>
+            <button id="pause-btn" class="btn secondary" title="Pause" disabled>
+                <i class="fas fa-pause"></i>
+            </button>
+            <button id="end-btn" class="btn primary" title="End Practice" disabled>
+                End Practice
+            </button>
+        </div>
+
+        <footer>
+            <p>Start typing to begin</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
